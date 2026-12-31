@@ -1,0 +1,6 @@
+{
+  "name": "Sai's Portfolio — Video Editing & Vibe Coding",
+  "description": "Playful scrapbook-style portfolio showcasing Sai's video editing reels and vibe-coded web projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

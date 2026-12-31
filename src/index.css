@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-violet-deep: #3b2072;
+  --color-violet-mid: #4e2d94;
+  --color-violet-bright: #6743b8;
+  --color-violet-soft: #eee7ff;
+  --color-ink: #1b1033;
+  --color-paper-yellow: #fbd249;
+  --color-paper-yellow-light: #ffe072;
+  --color-paper-cream: #fff6df;
+  --color-polaroid: #fffdf8;
+  --color-accent-orange: #ff6b2b;
+  --color-accent-orange-hover: #f25918;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #faf6eb;
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a {
+    outline-color: var(--color-accent-orange);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-accent {
+  font-family: var(--font-mono);
+}
+
+/* Tactile scrapbook paper grain using subtle SVG radial stipple */
+.paper-grain-yellow {
+  background-color: var(--color-paper-yellow);
+  background-image:
+    radial-gradient(rgba(120, 74, 0, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 18px 18px, 27px 27px;
+  background-position: 0 0, 9px 12px;
+}
+
+.paper-grain-violet {
+  background-color: var(--color-violet-deep);
+  background-image:
+    radial-gradient(rgba(255, 246, 223, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(18, 6, 46, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 14px;
+}
+
+.paper-grain-cream {
+  background-color: #faf5e8;
+  background-image: radial-gradient(rgba(27, 16, 51, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Translucent masking / washi tape */
+.washi-tape {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 232, 0.72) 0%,
+    rgba(247, 238, 200, 0.56) 100%
+  );
+  box-shadow:
+    0 2px 5px rgba(27, 16, 51, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(2px);
+  clip-path: polygon(
+    2% 4%, 98% 0%, 100% 22%, 97% 46%, 100% 72%, 98% 98%,
+    2% 100%, 0% 75%, 3% 48%, 0% 24%
+  );
+}
+
+/* Vector-style bubbly letter treatment for PORT FOLIO */
+.bubble-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-paper-cream);
+  -webkit-text-stroke: 0.055em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.065em 0 var(--color-ink),
+    0 0.13em 0.22em rgba(18, 6, 46, 0.42);
+  user-select: none;
+  display: inline-block;
+  line-height: 0.88;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bubble-letter:hover {
+  transform: translateY(-0.06em) scale(1.06) rotate(0deg) !important;
+}
+
+/* Sticker button style */
+.sticker-btn {
+  border: 3px solid var(--color-ink);
+  box-shadow:
+    0 5px 0 var(--color-ink),
+    0 12px 22px rgba(18, 6, 46, 0.28);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.sticker-btn:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow:
+    0 8px 0 var(--color-ink),
+    0 16px 26px rgba(18, 6, 46, 0.32);
+}
+
+.sticker-btn:active {
+  transform: translateY(3px) scale(0.99);
+  box-shadow:
+    0 2px 0 var(--color-ink),
+    0 4px 10px rgba(18, 6, 46, 0.25);
+}
+
+/* Instant photo card */
+.polaroid-card {
+  background: var(--color-polaroid);
+  border: 2.5px solid var(--color-ink);
+  box-shadow:
+    0 18px 34px -10px rgba(18, 6, 46, 0.44),
+    0 6px 0 rgba(27, 16, 51, 0.16);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.polaroid-card:hover {
+  box-shadow:
+    0 24px 44px -10px rgba(18, 6, 46, 0.5),
+    0 8px 0 rgba(27, 16, 51, 0.2);
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .bubble-letter,
+  .sticker-btn,
+  .polaroid-card {
+    transition: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
